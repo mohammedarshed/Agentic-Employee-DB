@@ -1,34 +1,9 @@
 
+# ==========================================
+# EMPLOYEE AGENT TOOLS
+# ==========================================
+
 employee_tools = [
-    # 0. Web search
-    {
-        "type": "function",
-        "function": {
-            "name": "web_search",
-            "description": (
-                "Search the web for current or external information "
-                "that is NOT in the employee database (e.g. market "
-                "salary benchmarks, company news, general facts). "
-                "Never use it for employee records."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "query": {
-                        "type": "string",
-                        "description": "The search query"
-                    },
-                    "max_results": {
-                        "type": "integer",
-                        "description": "Number of results (1-10)"
-                    }
-                },
-                "required": ["query", "max_results"],
-                "additionalProperties": False
-            },
-            "strict": True
-        }
-    },
 
     # 1. Get all employees
     {
@@ -55,7 +30,9 @@ employee_tools = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "employee_id": {"type": "integer"}
+                    "employee_id": {
+                        "type": "integer"
+                    }
                 },
                 "required": ["employee_id"],
                 "additionalProperties": False
@@ -69,11 +46,16 @@ employee_tools = [
         "type": "function",
         "function": {
             "name": "get_employees_by_salary",
-            "description": "Find active employees earning above a specified annual salary in INR.",
+            "description": (
+                "Find active employees earning above "
+                "a specified annual salary in INR."
+            ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "min_salary": {"type": "number"}
+                    "min_salary": {
+                        "type": "number"
+                    }
                 },
                 "required": ["min_salary"],
                 "additionalProperties": False
@@ -82,33 +64,24 @@ employee_tools = [
         }
     },
 
-    # 4. Department salary analysis
-    {
-        "type": "function",
-        "function": {
-            "name": "get_average_salary_by_department",
-            "description": "Calculate average salary and employee count for each department.",
-            "parameters": {
-                "type": "object",
-                "properties": {},
-                "required": [],
-                "additionalProperties": False
-            },
-            "strict": True
-        }
-    },
-
-    # 5. Update employee salary
+    # 4. Update employee salary
     {
         "type": "function",
         "function": {
             "name": "update_employee_salary",
-            "description": "Update the annual salary of an active employee. Use only when explicitly requested by the user.",
+            "description": (
+                "Update the annual salary of an active employee. "
+                "Use only when explicitly requested."
+            ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "employee_id": {"type": "integer"},
-                    "new_salary": {"type": "number"}
+                    "employee_id": {
+                        "type": "integer"
+                    },
+                    "new_salary": {
+                        "type": "number"
+                    }
                 },
                 "required": ["employee_id", "new_salary"],
                 "additionalProperties": False
@@ -117,7 +90,7 @@ employee_tools = [
         }
     },
 
-    # 6. Add employee
+    # 5. Add employee
     {
         "type": "function",
         "function": {
@@ -126,12 +99,24 @@ employee_tools = [
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "first_name": {"type": "string"},
-                    "last_name": {"type": "string"},
-                    "email": {"type": "string"},
-                    "annual_salary": {"type": "number"},
-                    "hire_date": {"type": "string"},
-                    "department_id": {"type": "integer"}
+                    "first_name": {
+                        "type": "string"
+                    },
+                    "last_name": {
+                        "type": "string"
+                    },
+                    "email": {
+                        "type": "string"
+                    },
+                    "annual_salary": {
+                        "type": "number"
+                    },
+                    "hire_date": {
+                        "type": "string"
+                    },
+                    "department_id": {
+                        "type": "integer"
+                    }
                 },
                 "required": [
                     "first_name",
@@ -141,6 +126,66 @@ employee_tools = [
                     "hire_date",
                     "department_id"
                 ],
+                "additionalProperties": False
+            },
+            "strict": True
+        }
+    }
+]
+
+
+# ==========================================
+# ANALYTICS AGENT TOOLS
+# ==========================================
+
+analytics_tools = [
+
+    # 1. Department salary analysis
+    {
+        "type": "function",
+        "function": {
+            "name": "get_average_salary_by_department",
+            "description": (
+                "Calculate average salary and employee count "
+                "for each department."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": False
+            },
+            "strict": True
+        }
+    }
+]
+
+
+# ==========================================
+# WEB SEARCH TOOL
+# ==========================================
+
+web_search_tools = [
+
+    {
+        "type": "function",
+        "function": {
+            "name": "web_search",
+            "description": (
+                "Search the web for current or external information "
+                "that is not available in the employee database."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string"
+                    },
+                    "max_results": {
+                        "type": "integer"
+                    }
+                },
+                "required": ["query", "max_results"],
                 "additionalProperties": False
             },
             "strict": True
