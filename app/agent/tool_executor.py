@@ -30,11 +30,15 @@ WRITE_TOOLS = {
     "add_employee"
 }
 
-def execute_tool(tool_call):
+def execute_tool(tool_call, allowed_tools=None):
 
     try:
         tool_name = tool_call.function.name
-
+        if allowed_tools is not None and tool_name not in allowed_tools:
+            raise PermissionError(
+                f"Agent is not permitted to execute tool: {tool_name}"
+            )
+        
         # Find the corresponding Python function
         function = TOOL_REGISTRY.get(tool_name)
 
